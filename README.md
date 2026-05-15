@@ -8,6 +8,8 @@ Ask Claude things like:
 - *"Compare VOO vs QQQ vs VTI — which has the best risk-adjusted return?"*
 - *"Which of my holdings are highly correlated — where am I getting no diversification benefit?"*
 
+![schwab-risk-mcp demo](demo.gif)
+
 ## Features
 
 | Tool | What it does |
