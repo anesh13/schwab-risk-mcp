@@ -1,14 +1,16 @@
-# Schwab + Fidelity Risk MCP
+# schwab-risk-mcp
 
-An MCP server that connects your Schwab brokerage and Fidelity retirement accounts to Claude, turning it into a personal portfolio risk analyst.
+[![GitHub stars](https://img.shields.io/github/stars/anesh13/schwab-risk-mcp?style=flat-square)](https://github.com/anesh13/schwab-risk-mcp/stargazers)
+[![GitHub forks](https://img.shields.io/github/forks/anesh13/schwab-risk-mcp?style=flat-square)](https://github.com/anesh13/schwab-risk-mcp/network)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue?style=flat-square)](https://python.org)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blueviolet?style=flat-square)](https://modelcontextprotocol.io)
 
-Ask Claude things like:
-- *"What's my portfolio beta and where is my risk concentrated?"*
-- *"Show me my worst drawdowns and VaR across all accounts"*
-- *"Compare VOO vs QQQ vs VTI — which has the best risk-adjusted return?"*
-- *"Which of my holdings are highly correlated — where am I getting no diversification benefit?"*
+**Connect your Schwab brokerage and Fidelity retirement accounts to Claude. Ask plain English questions about your portfolio — get institutional-grade risk analysis back.**
 
-![schwab-risk-mcp demo](demo.gif)
+> Works today in mock mode with no API keys. Plug in real credentials when you have them.
+
+![demo](demo.gif)
 
 ## Features
 
@@ -22,18 +24,14 @@ Ask Claude things like:
 | `get_value_at_risk` | Portfolio-level VaR and Expected Shortfall at 95% and 99% |
 | `compare_symbols_risk` | Side-by-side risk comparison of any set of tickers |
 
----
-
-## Quickstart (mock mode — no API keys needed)
+## Quickstart — no API keys needed
 
 ```bash
 git clone https://github.com/anesh13/schwab-risk-mcp
 cd schwab-risk-mcp
-
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-cp .env.example .env   # MOCK_MODE=true is the default
+cp .env.example .env
 ```
 
 Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
@@ -45,17 +43,21 @@ Add to `~/Library/Application Support/Claude/claude_desktop_config.json`:
       "command": "/absolute/path/to/.venv/bin/python",
       "args": ["-m", "schwab_risk_mcp.server"],
       "cwd": "/absolute/path/to/schwab-risk-mcp",
-      "env": {
-        "MOCK_MODE": "true"
-      }
+      "env": { "MOCK_MODE": "true" }
     }
   }
 }
 ```
 
-Restart Claude Desktop. The tools appear immediately and work with realistic sample data.
+Restart Claude Desktop. Ask: *"What's my portfolio beta and where am I most exposed?"*
 
----
+## Example prompts
+
+- *"Show me my worst drawdowns and flag anything down more than 15% from peak"*
+- *"Compare VOO, QQQ, and VTI — which has the best risk-adjusted return?"*
+- *"Which of my holdings are highly correlated? Where am I getting no diversification benefit?"*
+- *"What's my 1-day VaR at 95% confidence across the whole portfolio?"*
+- *"I'm overweight tech — what's the actual dollar risk exposure?"*
 
 ## Connecting live accounts
 
@@ -66,7 +68,6 @@ Restart Claude Desktop. The tools appear immediately and work with realistic sam
 3. Copy your App Key and App Secret into `.env`
 4. Run the one-time browser login:
    ```bash
-   source .venv/bin/activate
    python -m schwab_risk_mcp.auth
    ```
 5. Set `MOCK_MODE=false` in `.env` and restart Claude Desktop
@@ -77,23 +78,7 @@ Restart Claude Desktop. The tools appear immediately and work with realistic sam
 2. Link your Fidelity account through Plaid's Link flow
 3. Add your Plaid credentials to `.env`
 
-> Fidelity does not offer a public retail API. Plaid is the standard aggregator used by apps like Mint, Copilot, and YNAB for read-only account access.
-
----
-
-## Risk metrics explained
-
-| Metric | What it means |
-|--------|--------------|
-| **Annualized volatility** | Std dev of daily returns × √252. Higher = more price swings |
-| **Beta** | Sensitivity to S&P 500. Beta 1.5 = moves 50% more than the market |
-| **Sharpe ratio** | Return per unit of risk (vs risk-free rate). Higher is better |
-| **Max drawdown** | Largest peak-to-trough decline in the lookback period |
-| **VaR 95%** | On 95% of days, loss should not exceed this % of position value |
-| **CVaR / Expected Shortfall** | Average loss on the worst 5% of days — more tail-sensitive than VaR |
-| **Correlation** | How much two assets move together. Near 1.0 = no diversification benefit |
-
----
+> Fidelity has no public retail API. Plaid is the standard aggregator used by Mint, Copilot, and YNAB for read-only access.
 
 ## Architecture
 
@@ -109,15 +94,23 @@ server.py          ← tool definitions and routing
      └── mock_data.py      ← sample portfolio for demo/dev
 ```
 
-`MOCK_MODE=true` routes all data through `yfinance` with a hardcoded sample portfolio.  
-`MOCK_MODE=false` routes through the real Schwab API (Fidelity via Plaid coming soon).
+## Risk metrics
 
----
+| Metric | Meaning |
+|--------|---------|
+| **Beta** | Sensitivity to S&P 500. 1.5 = moves 50% more than the market |
+| **Sharpe ratio** | Return per unit of risk above the risk-free rate |
+| **Max drawdown** | Largest peak-to-trough decline in the lookback period |
+| **VaR 95%** | Loss not exceeded on 95% of days |
+| **CVaR / Expected Shortfall** | Average loss on the worst 5% of days |
+| **Correlation** | Near 1.0 = no diversification benefit |
 
 ## Contributing
 
-PRs welcome. The most useful next additions:
-- Plaid integration for live Fidelity data
-- Monte Carlo simulation for retirement projections
-- Rebalancing suggestions based on target allocation
-- Tax-loss harvesting scanner
+See [CONTRIBUTING.md](CONTRIBUTING.md). High-priority: Plaid integration, Monte Carlo projections, rebalancing engine.
+
+---
+
+If this is useful, a ⭐ helps others find it.
+
+> Not affiliated with Charles Schwab or Fidelity. Not financial advice.
