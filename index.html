@@ -333,6 +333,18 @@
     }
     .metric-def { color: var(--muted); }
 
+    /* ── Demo GIF ── */
+    .gif-wrap {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--code-bg);
+    }
+    .gif-wrap img {
+      width: 100%;
+      display: block;
+    }
+
     /* ── Footer ── */
     footer {
       border-top: 1px solid var(--border);
@@ -359,6 +371,7 @@
   <div class="inner">
     <div class="nav-logo"><span class="dot"></span>schwab-risk-mcp</div>
     <div class="nav-links">
+      <a href="#demo">Demo</a>
       <a href="#how-it-works">Setup</a>
       <a href="#tools">Tools</a>
       <a href="#metrics">Metrics</a>
@@ -414,6 +427,17 @@
     </div>
   </div>
 </div>
+
+<!-- Terminal demo GIF -->
+<section id="demo">
+  <div class="container">
+    <h2>See it in action</h2>
+    <p class="sub">Real risk calculations on a live portfolio — running entirely on your machine.</p>
+    <div class="gif-wrap">
+      <img src="demo.gif" alt="schwab-risk-mcp terminal demo" />
+    </div>
+  </div>
+</section>
 
 <!-- How it works -->
 <section id="how-it-works">
