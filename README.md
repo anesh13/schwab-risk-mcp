@@ -25,7 +25,7 @@ Ask Claude things like:
 ## Quickstart (mock mode — no API keys needed)
 
 ```bash
-git clone https://github.com/your-username/schwab-risk-mcp
+git clone https://github.com/anesh13/schwab-risk-mcp
 cd schwab-risk-mcp
 
 python3 -m venv .venv && source .venv/bin/activate
